@@ -200,10 +200,13 @@ const ALL_PROJECTS: Project[] = [
     title: "Chantier Yimbaya Soloprimo",
     category: "btp",
     status: "ongoing",
-    cover: shots(YIMBAYA, ["2026-10-07 at 12.57.21"], "Chantier Yimbaya Soloprimo")[0],
+    cover: shots(YIMBAYA, ["2026-11-06 at 15.27.09 (1)"], "Chantier Yimbaya Soloprimo")[0],
     gallery: shots(
       YIMBAYA,
       [
+        "2026-11-06 at 15.27.09 (1)",
+        "2026-11-06 at 15.27.09 (2)",
+        "2026-11-06 at 15.27.09",
         "2026-10-07 at 12.57.21",
         "10-07 at 12.57.21",
         "2026-7 at 12.57.21",
