@@ -1,157 +1,200 @@
 "use client";
 
-import { MapPin, PhoneCall, Mail, Layers, Briefcase, ArrowRight } from "lucide-react";
+import type { ReactNode } from "react";
+import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
+import type { LucideIcon } from "lucide-react";
+import { ArrowRight, Clock, ExternalLink, Mail, MapPin, PhoneCall } from "lucide-react";
+import { SITE_EMAIL, SITE_PHONE } from "@/lib/site";
+
+const ADDRESS = "Concasseur, Commune de Dixinn, Conakry, Guinée";
+const HOURS = "Lundi – vendredi : 8h30 – 16h30";
+const PHONE_DISPLAY = "+224 614 58 56 56";
+const MAPS_URL = "https://maps.app.goo.gl/7o3p2nPGrarHjega7";
+const MAPS_EMBED_URL =
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3038.814093957212!2d-13.649724752701912!3d9.56992745804862!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xf1cd6909302bf57%3A0x6b5f51ab7a241b6b!2sH992%2BR9V%2C%20Unnamed%20Road%2C%20Conakry%2C%20Guin%C3%A9e!5e0!3m2!1sfr!2s!4v1790952663420!5m2!1sfr!2s";
+
+const STAGGER_S = 0.08;
+const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+type InfoCardProps = {
+  icon: LucideIcon;
+  label: string;
+  index: number;
+  children: ReactNode;
+};
+
+function InfoCard({ icon: Icon, label, index, children }: InfoCardProps) {
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <motion.li
+      initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.5, delay: index * STAGGER_S, ease: EASE_OUT }}
+      className="group relative flex gap-4 overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_18px_40px_-24px_rgba(1,28,52,0.35)] transition-[border-color,box-shadow] duration-300 hover:border-accent/50 hover:shadow-[0_28px_50px_-24px_rgba(1,28,52,0.45)]"
+    >
+      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-secondary text-white shadow-[0_10px_24px_-10px_rgba(10,42,71,0.7)] transition-[rotate,scale] duration-300 motion-safe:group-hover:-rotate-3 motion-safe:group-hover:scale-105">
+        <Icon aria-hidden="true" strokeWidth={1.6} className="h-6 w-6" />
+      </span>
+      <span aria-hidden="true" className="mt-1 h-10 w-[3px] shrink-0 rounded-full bg-primary" />
+      <div className="min-w-0 flex-1">
+        <h3 className="font-oswald text-base font-bold uppercase tracking-wide text-dark-section">{label}</h3>
+        <div className="mt-1 font-inter text-sm leading-relaxed text-slate-600">{children}</div>
+      </div>
+    </motion.li>
+  );
+}
+
+function ProjectBand() {
+  return (
+    <div className="relative mt-5 overflow-hidden rounded-2xl bg-gradient-to-br from-secondary via-dark-section to-dark-section p-6 text-white shadow-[0_24px_50px_-24px_rgba(1,28,52,0.8)]">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-16 -right-16 h-40 w-40 rounded-full border-[6px] border-accent/40 border-b-transparent border-r-transparent"
+      />
+      <p className="relative font-oswald text-2xl font-bold uppercase leading-tight tracking-wide">
+        Parlez de votre <span className="text-accent">projet</span>
+      </p>
+      <p className="relative mt-2 font-inter text-sm leading-relaxed text-white/75">
+        Contactez-nous pour échanger sur votre besoin en BTP, infrastructures, logistique, import-export, imprimerie ou
+        fournitures.
+      </p>
+      <Link
+        href="/#quote"
+        className="relative mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 font-inter text-sm font-bold text-white shadow-[0_10px_24px_-10px_rgba(220,1,17,0.8)] transition-[background-color,translate] duration-300 hover:bg-primary-dark motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-dark-section"
+      >
+        Parler de votre projet
+        <ArrowRight aria-hidden="true" className="h-4 w-4" />
+      </Link>
+    </div>
+  );
+}
+
+function MapPanel() {
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <motion.div
+      initial={reduceMotion ? false : { opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.6, delay: 0.1, ease: EASE_OUT }}
+      className="relative h-full min-h-[380px] overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-200 shadow-[0_24px_50px_-24px_rgba(1,28,52,0.6)] lg:min-h-[520px]"
+    >
+      <iframe
+        title="Localisation d'AGB sur Google Maps"
+        src={MAPS_EMBED_URL}
+        className="absolute inset-0 h-full w-full border-0"
+        allowFullScreen
+        loading="lazy"
+        referrerPolicy="strict-origin-when-cross-origin"
+      />
+
+      {/* Bandeau marine superposé avec lien vers Google Maps */}
+      <a
+        href={MAPS_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group absolute inset-x-4 bottom-4 flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-dark-section/90 p-4 text-white shadow-lg backdrop-blur-sm transition-colors hover:border-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:inset-x-auto sm:left-5 sm:max-w-sm"
+      >
+        <span className="min-w-0">
+          <span className="block font-inter text-[11px] font-bold uppercase tracking-widest text-accent">Siège AGB</span>
+          <span className="mt-0.5 block font-inter text-sm text-white/85">Concasseur, Commune de Dixinn, Conakry</span>
+        </span>
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary transition-colors group-hover:bg-accent group-hover:text-dark-section">
+          <ExternalLink aria-hidden="true" className="h-4 w-4" />
+          <span className="sr-only">Ouvrir dans Google Maps (nouvel onglet)</span>
+        </span>
+      </a>
+    </motion.div>
+  );
+}
 
 export default function Contact() {
+  const reduceMotion = useReducedMotion();
+
   return (
-    <section id="contact" className="py-24 bg-white relative overflow-hidden industrial-grid">
-      {/* Decorative background elements */}
-      <div className="absolute top-0 right-0 w-32 h-32 construction-lines opacity-10" />
+    <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden bg-bg-light py-16 sm:py-20">
+      {/* Motif de points discret */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-0 top-10 h-32 w-56 opacity-60 [background-image:radial-gradient(rgba(10,42,71,0.12)_1.5px,transparent_1.5px)] [background-size:18px_18px]"
+      />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
-        <div className="mb-16 text-left">
-          <span className="text-primary font-bold text-xs tracking-[0.25em] uppercase block mb-2">
-            Nous trouver
-          </span>
-          <h2 className="text-3xl md:text-5xl font-black font-oswald text-secondary uppercase thick-underline">
-            Nous Contacter
-          </h2>
-        </div>
-
-        {/* Layout Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
-          
-          {/* Left Column: Contact Cards */}
-          <div className="lg:col-span-5 space-y-6 flex flex-col justify-between">
-            
-            <div className="space-y-6">
-              {/* Address Card */}
-              <div className="bg-bg-light border-2 border-slate-200 p-6 rounded-[6px] hover:border-primary transition-all duration-300 flex items-start space-x-4 shadow-sm">
-                <div className="bg-primary/10 p-3 rounded-[6px] border border-primary/25 shrink-0 text-primary">
-                  <MapPin className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="font-oswald text-base font-bold text-secondary uppercase tracking-wider mb-1">
-                    Siège
-                  </h3>
-                  <p className="text-slate-600 text-xs md:text-sm leading-relaxed font-inter">
-                    Concasseur, Commune de Dixinn, Conakry, Guinée
-                  </p>
-                  <p className="text-slate-600 text-xs md:text-sm leading-relaxed font-inter mt-1">
-                    Lundi – vendredi : 8h30 – 16h30
-                  </p>
-                  <a
-                    href="https://maps.app.goo.gl/7o3p2nPGrarHjega7"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-block mt-2 text-primary text-xs font-bold font-oswald uppercase tracking-wider hover:underline"
-                  >
-                    Voir sur Google Maps
-                  </a>
-                </div>
-              </div>
-
-              {/* Working Hours Card */}
-              <div className="bg-bg-light border-2 border-slate-200 p-6 rounded-[6px] hover:border-primary transition-all duration-300 flex items-start space-x-4 shadow-sm">
-                <div className="bg-primary/10 p-3 rounded-[6px] border border-primary/25 shrink-0 text-primary">
-                  <Layers className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="font-oswald text-base font-bold text-secondary uppercase tracking-wider mb-1">
-                    Secteurs d&apos;activité
-                  </h3>
-                  <p className="text-slate-600 text-xs md:text-sm leading-relaxed font-inter">
-                    BTP &amp; Construction • Infrastructures • Fournitures <br />
-                    Imprimerie • Import &amp; Export • Logistique
-                  </p>
-                </div>
-              </div>
-
-              {/* General Inquiries */}
-              <div className="bg-bg-light border-2 border-slate-200 p-6 rounded-[6px] hover:border-primary transition-all duration-300 flex items-start space-x-4 shadow-sm">
-                <div className="bg-primary/10 p-3 rounded-[6px] border border-primary/25 shrink-0 text-primary">
-                  <PhoneCall className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="font-oswald text-base font-bold text-secondary uppercase tracking-wider mb-1">
-                    Téléphone
-                  </h3>
-                  <p className="text-slate-600 text-xs md:text-sm leading-relaxed font-inter">
-                    <a href="tel:+224614585656" className="text-primary font-semibold hover:underline">+224 614 58 56 56</a>
-                  </p>
-                </div>
-              </div>
-
-              {/* Email Card */}
-              <div className="bg-bg-light border-2 border-slate-200 p-6 rounded-[6px] hover:border-primary transition-all duration-300 flex items-start space-x-4 shadow-sm">
-                <div className="bg-primary/10 p-3 rounded-[6px] border border-primary/25 shrink-0 text-primary">
-                  <Mail className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="font-oswald text-base font-bold text-secondary uppercase tracking-wider mb-1">
-                    E-mail
-                  </h3>
-                  <p className="text-slate-600 text-xs md:text-sm leading-relaxed font-inter break-all">
-                    <a href="mailto:contact@africanglobalbusiness.com" className="text-primary font-semibold hover:underline">contact@africanglobalbusiness.com</a>
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* High-Contrast Safety Emergency Hotline */}
-            <div className="bg-dark-section text-white p-6 border-l-8 border-accent rounded-[6px] flex items-start space-x-4 shadow-md mt-6">
-              <div className="bg-white/10 p-3 rounded-[6px] border border-white/15 shrink-0 text-accent animate-pulse">
-                <Briefcase className="w-6 h-6" />
-              </div>
-              <div>
-                <h3 className="font-oswald text-sm font-bold text-accent uppercase tracking-widest mb-1">
-                  Parlez de votre projet
-                </h3>
-                <p className="text-white/60 text-[11px] leading-normal font-inter mb-3">
-                  Contactez-nous pour échanger sur votre besoin en BTP, infrastructures, logistique, import-export, imprimerie ou fournitures.
-                </p>
-                <a
-                  href="#quote"
-                  className="font-oswald font-black text-xl text-white hover:text-primary-light transition-colors flex items-center"
-                >
-                  <ArrowRight className="w-5 h-5 mr-2 text-primary-light shrink-0" />
-                  Parler de votre projet
-                </a>
-              </div>
-            </div>
-
-          </div>
-
-          {/* Right Column: Google Maps Architectural Mockup */}
-          <div className="lg:col-span-7 bg-dark-section border-4 border-secondary rounded-[6px] relative overflow-hidden min-h-[400px] flex flex-col justify-end p-4 geo-border-orange shadow-lg">
-            
-            <iframe
-              title="Localisation d'AGB sur Google Maps"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3038.814093957212!2d-13.649724752701912!3d9.56992745804862!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xf1cd6909302bf57%3A0x6b5f51ab7a241b6b!2sH992%2BR9V%2C%20Unnamed%20Road%2C%20Conakry%2C%20Guin%C3%A9e!5e0!3m2!1sfr!2s!4v1790952663420!5m2!1sfr!2s"
-              className="absolute inset-0 w-full h-full border-0"
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="strict-origin-when-cross-origin"
-            />
-
-            {/* Lien vers Google Maps */}
-            <a
-              href="https://maps.app.goo.gl/7o3p2nPGrarHjega7"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="relative z-10 self-start bg-secondary/95 border border-white/10 p-3 rounded-[6px] text-xs text-white max-w-[220px] font-inter hover:border-primary transition-colors"
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <motion.header
+          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.55, ease: EASE_OUT }}
+          className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between"
+        >
+          <div>
+            <span className="flex items-center gap-3 font-inter text-xs font-bold uppercase tracking-[0.3em] text-primary">
+              <span aria-hidden="true" className="flex gap-1">
+                <span className="h-[3px] w-8 rounded-full bg-primary sm:w-10" />
+                <span className="h-[3px] w-3 rounded-full bg-accent" />
+              </span>
+              Nous trouver
+            </span>
+            <h2
+              id="contact-title"
+              className="mt-3 font-oswald text-4xl font-bold normal-case leading-tight tracking-normal text-dark-section sm:text-5xl"
             >
-              <h4 className="font-bold text-accent mb-0.5">Siège AGB</h4>
-              <p className="text-[10px] text-white/60">Concasseur, Commune de Dixinn, Conakry</p>
-              <span className="text-[10px] text-primary-light font-bold uppercase tracking-wider">Ouvrir dans Google Maps</span>
-            </a>
+              Nous <span className="text-primary">contacter</span>
+            </h2>
+          </div>
+          <p className="max-w-xl font-inter text-base leading-relaxed text-slate-600 lg:max-w-md">
+            BTP &amp; Construction, Infrastructures, Fournitures, Imprimerie, Import &amp; Export et Logistique : notre
+            équipe vous accueille à Conakry.
+          </p>
+        </motion.header>
 
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1">
+              <InfoCard icon={MapPin} label="Siège" index={0}>
+                <p>{ADDRESS}</p>
+                <a
+                  href={MAPS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 inline-flex items-center gap-1 font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                  Voir sur Google Maps
+                  <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
+                </a>
+              </InfoCard>
+              <InfoCard icon={Clock} label="Horaires" index={1}>
+                <p>{HOURS}</p>
+              </InfoCard>
+              <InfoCard icon={PhoneCall} label="Téléphone" index={2}>
+                <a
+                  href={`tel:${SITE_PHONE}`}
+                  className="font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                  {PHONE_DISPLAY}
+                </a>
+              </InfoCard>
+              <InfoCard icon={Mail} label="E-mail" index={3}>
+                <a
+                  href={`mailto:${SITE_EMAIL}`}
+                  className="break-words text-[13px] font-semibold text-primary sm:text-sm hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                  {SITE_EMAIL}
+                </a>
+              </InfoCard>
+            </ul>
+
+            <ProjectBand />
           </div>
 
+          <div className="lg:col-span-7">
+            <MapPanel />
+          </div>
         </div>
-
       </div>
     </section>
   );
