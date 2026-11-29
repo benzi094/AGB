@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { MessagesSquare, CalendarDays, Users, HardHat, Search, CircleCheck, type LucideIcon } from "lucide-react";
 
 type ProcessStep = {
@@ -54,112 +54,144 @@ const PROCESS_STEPS: ProcessStep[] = [
 const PROCESS_PHOTO = {
   src: encodeURI("/Visite du ministre Paul Cedy sur le chantier Barry Diawadou de Matam/WhatsApp Image 2026-10-03 at 13.02.49 (1).webp"),
   alt: "Équipe AGB en casques et gilets de sécurité sur le chantier Barry Diawadou à Matam",
+  label: "Sur le terrain",
   caption: "Chantier Barry Diawadou · Matam",
 };
 
+const STAGGER_S = 0.06;
+const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+function StepCard({ step, index }: { step: ProcessStep; index: number }) {
+  const reduceMotion = useReducedMotion();
+  const { Icon } = step;
+
+  return (
+    <motion.li
+      initial={reduceMotion ? false : { opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.5, delay: index * STAGGER_S, ease: EASE_OUT }}
+      className="group relative flex h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition-[translate,background-color,border-color] duration-300 ease-out hover:border-accent/40 hover:bg-white/[0.07] motion-safe:hover:-translate-y-1 sm:p-6"
+    >
+      {/* Numéro en filigrane */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-3 right-2 select-none font-oswald text-7xl font-bold leading-none text-white/[0.03] transition-colors duration-300 group-hover:text-accent/[0.08]"
+      >
+        {step.step}
+      </span>
+
+      <div className="relative flex w-full gap-4">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent text-dark-section shadow-[0_10px_24px_-10px_rgba(243,189,1,0.8)] transition-[rotate,scale] duration-300 motion-safe:group-hover:-rotate-3 motion-safe:group-hover:scale-105 sm:h-14 sm:w-14">
+          <Icon aria-hidden="true" strokeWidth={1.7} className="h-6 w-6 sm:h-7 sm:w-7" />
+        </span>
+
+        <span aria-hidden="true" className="mt-1 hidden h-12 w-[3px] shrink-0 rounded-full bg-primary sm:block" />
+
+        <div className="min-w-0 flex-1">
+          <span className="font-oswald text-sm font-bold tracking-[0.2em] text-accent">
+            <span className="sr-only">Étape </span>
+            {step.step}
+          </span>
+          <h3 className="mt-0.5 font-oswald text-base font-bold uppercase tracking-wide text-white sm:text-lg">{step.title}</h3>
+          <p className="mt-1.5 font-inter text-sm leading-snug text-white/70">{step.desc}</p>
+        </div>
+      </div>
+    </motion.li>
+  );
+}
+
+function ProcessPhoto() {
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <motion.figure
+      initial={reduceMotion ? false : { opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.6, ease: EASE_OUT }}
+      className="group relative h-full min-h-[320px] overflow-hidden rounded-2xl bg-slate-800 shadow-[0_24px_50px_-24px_rgba(0,0,0,0.8)] sm:min-h-[380px]"
+    >
+      <Image
+        src={PROCESS_PHOTO.src}
+        alt={PROCESS_PHOTO.alt}
+        fill
+        sizes="(min-width: 1024px) 34vw, 100vw"
+        className="object-cover object-center transition-[scale] duration-700 motion-safe:group-hover:scale-105"
+      />
+      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-dark-section via-dark-section/20 to-transparent" />
+
+      {/* Bandes rouge et or en coin */}
+      <div aria-hidden="true" className="pointer-events-none absolute -left-10 -top-10 h-36 w-36 overflow-hidden">
+        <span className="absolute left-6 top-[-20%] h-[160%] w-4 -rotate-45 bg-primary" />
+        <span className="absolute left-12 top-[-20%] h-[160%] w-4 -rotate-45 bg-accent" />
+      </div>
+
+      <figcaption className="absolute inset-x-4 bottom-4 rounded-xl border border-white/10 bg-dark-section/85 p-4 text-white backdrop-blur-sm sm:inset-x-5 sm:bottom-5">
+        <span className="block font-inter text-[11px] font-bold uppercase tracking-widest text-accent">{PROCESS_PHOTO.label}</span>
+        <span className="mt-0.5 block font-oswald text-lg font-bold uppercase tracking-wide">{PROCESS_PHOTO.caption}</span>
+      </figcaption>
+    </motion.figure>
+  );
+}
+
 export default function Process() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <section
       id="process"
       aria-labelledby="process-heading"
-      className="py-24 bg-dark-section text-white relative overflow-hidden diagonal-clip-both"
+      className="relative overflow-hidden bg-dark-section py-16 text-white sm:py-20"
     >
-      {/* Background elements */}
-      <div className="absolute inset-0 industrial-grid-dark opacity-10 pointer-events-none" />
-      <div className="absolute top-0 right-0 w-64 h-64 construction-lines opacity-5 pointer-events-none" />
+      {/* Arc doré et motif de points discrets */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full border-[6px] border-accent/30 border-l-transparent border-t-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-8 left-0 h-32 w-56 opacity-60 [background-image:radial-gradient(rgba(243,189,1,0.18)_1.5px,transparent_1.5px)] [background-size:18px_18px]"
+      />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 my-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
-
-          {/* Partie gauche : présentation + photo */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-5 lg:sticky lg:top-28"
-          >
-            <span className="text-accent font-bold text-xs tracking-[0.25em] uppercase flex items-center gap-3 mb-2">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <motion.header
+          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.55, ease: EASE_OUT }}
+          className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between"
+        >
+          <div>
+            <span className="flex items-center gap-3 font-inter text-xs font-bold uppercase tracking-[0.3em] text-accent">
+              <span aria-hidden="true" className="flex gap-1">
+                <span className="h-[3px] w-8 rounded-full bg-primary sm:w-10" />
+                <span className="h-[3px] w-3 rounded-full bg-accent" />
+              </span>
               Notre méthode
-              <span className="h-[3px] w-10 bg-primary" aria-hidden="true" />
             </span>
             <h2
               id="process-heading"
-              className="text-3xl md:text-5xl font-black font-oswald text-white uppercase thick-underline-accent"
+              className="mt-3 font-oswald text-4xl font-bold normal-case leading-tight tracking-normal text-white sm:text-5xl"
             >
-              Notre Démarche
+              Notre <span className="text-accent">démarche</span>
             </h2>
-            <p className="text-white/70 leading-relaxed font-inter mt-8 max-w-md">
-              Une approche structurée, de la première écoute jusqu&apos;à la livraison, pour transformer vos besoins en réalisations concrètes.
-            </p>
-
-            <figure className="mt-8 relative rounded-[6px] border-4 border-slate-700 geo-border-orange">
-              <div className="relative aspect-[921/810] overflow-hidden rounded-[2px] bg-slate-800">
-                <Image
-                  src={PROCESS_PHOTO.src}
-                  alt={PROCESS_PHOTO.alt}
-                  fill
-                  sizes="(min-width: 1024px) 38vw, 100vw"
-                  className="object-cover object-center"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-dark-section/80 via-transparent to-transparent pointer-events-none" />
-              </div>
-              <figcaption className="absolute left-4 bottom-4 bg-secondary/90 border-l-4 border-primary px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-white font-inter">
-                {PROCESS_PHOTO.caption}
-              </figcaption>
-            </figure>
-          </motion.div>
-
-          {/* Partie droite : les six étapes */}
-          <div className="lg:col-span-7">
-            <ol className="relative space-y-4 sm:space-y-5">
-              {/* Ligne verticale reliant les étapes */}
-              <span
-                className="absolute left-[7px] top-8 bottom-8 w-[2px] bg-slate-700 pointer-events-none"
-                aria-hidden="true"
-              >
-                <span className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-primary to-transparent" />
-              </span>
-
-              {PROCESS_STEPS.map(({ step, title, desc, Icon }, idx) => (
-                <motion.li
-                  key={step}
-                  initial={{ opacity: 0, x: 30 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{ duration: 0.5, delay: idx * 0.06 }}
-                  className="relative pl-8 sm:pl-10 group"
-                >
-                  {/* Point de la ligne */}
-                  <span
-                    className="absolute left-0 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full border-[3px] border-primary bg-dark-section transition-colors group-hover:bg-primary"
-                    aria-hidden="true"
-                  />
-
-                  <div className="flex items-stretch bg-white rounded-[6px] overflow-hidden border-2 border-transparent shadow-lg shadow-black/20 transition-colors duration-300 group-hover:border-primary">
-                    {/* Numéro + icône */}
-                    <div className="shrink-0 w-[84px] sm:w-[136px] bg-secondary border-l-4 border-primary flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 px-3 py-4 transition-colors duration-300 group-hover:bg-primary">
-                      <span className="font-oswald text-2xl sm:text-3xl font-black text-white leading-none">
-                        {step}
-                      </span>
-                      <Icon className="w-6 h-6 sm:w-7 sm:h-7 text-white/80" strokeWidth={1.75} aria-hidden="true" />
-                    </div>
-
-                    {/* Contenu */}
-                    <div className="min-w-0 flex-1 px-4 py-4 sm:px-6 sm:py-5">
-                      <h3 className="font-oswald text-base sm:text-lg font-bold text-secondary tracking-wide leading-snug">
-                        {title}
-                      </h3>
-                      <p className="text-slate-600 text-sm leading-relaxed font-inter mt-1">
-                        {desc}
-                      </p>
-                    </div>
-                  </div>
-                </motion.li>
-              ))}
-            </ol>
           </div>
+          <p className="max-w-xl font-inter text-base leading-relaxed text-white/75 lg:max-w-md">
+            Une approche structurée, de la première écoute jusqu&apos;à la livraison, pour transformer vos besoins en
+            réalisations concrètes.
+          </p>
+        </motion.header>
 
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <ProcessPhoto />
+          </div>
+          <ol className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-8">
+            {PROCESS_STEPS.map((step, index) => (
+              <StepCard key={step.step} step={step} index={index} />
+            ))}
+          </ol>
         </div>
       </div>
     </section>
