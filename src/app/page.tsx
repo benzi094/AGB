@@ -7,7 +7,6 @@ import Projects from "@/components/Projects";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import Process from "@/components/Process";
 import Team from "@/components/Team";
-import Testimonials from "@/components/Testimonials";
 import FAQ from "@/components/FAQ";
 import QuoteRequest from "@/components/QuoteRequest";
 import Contact from "@/components/Contact";
@@ -30,7 +29,6 @@ export default function Home() {
         <WhyChooseUs />
         <Process />
         <Team />
-        <Testimonials />
         <FAQ />
         <QuoteRequest />
         <Contact />
