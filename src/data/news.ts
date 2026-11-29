@@ -55,6 +55,35 @@ export function formatNewsDate(date: string): string {
 // Ordre d'affichage : le plus récent en premier.
 export const NEWS: NewsPost[] = [
   {
+    slug: "nongo-beyond-the-frame",
+    title: "Nongo : au-delà du cadre",
+    category: "chantiers",
+    format: "video",
+    label: "Chantier en cours",
+    excerpt: "Coffrage, étaiement, pose des hourdis : plongez au cœur du chantier Nongo avec les équipes d'AGB.",
+    body: [
+      "Coffrage, étaiement, pose des hourdis : plongez au cœur du chantier Nongo avec les équipes d'African Global Business.",
+      "Une vidéo tournée au plus près du terrain, là où chaque étape prépare la suivante.",
+    ],
+    cover: VIDEOS.nongoBeyondTheFrame.poster,
+    video: VIDEOS.nongoBeyondTheFrame,
+    projectSlug: "chantier-nongo",
+  },
+  {
+    slug: "ambition-en-action",
+    title: "L'ambition en action",
+    category: "activites",
+    format: "video",
+    label: "Présentation",
+    excerpt: "Construire, transformer les besoins en solutions concrètes : découvrez la vision d'African Global Business.",
+    body: [
+      "Le monde avance. Construire, transformer les besoins en solutions concrètes : découvrez en vidéo la vision d'African Global Business.",
+      "AGB mobilise ses compétences au service de vos projets.",
+    ],
+    cover: VIDEOS.ambitionEnAction.poster,
+    video: VIDEOS.ambitionEnAction,
+  },
+  {
     slug: "taouyah-rogbane",
     title: "Taouyah Rogbane",
     category: "realisations",

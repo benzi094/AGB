@@ -62,7 +62,16 @@ function Thumb({ src, alt }: { src: string; alt: string }) {
 
 function PostMedia({ post }: { post: NewsPost }) {
   if (post.video) {
-    return <VideoPlayer video={post.video} title={post.title} sizes="(min-width: 1024px) 860px, 100vw" priority />;
+    const portrait = post.video.orientation === "portrait";
+    return (
+      <VideoPlayer
+        video={post.video}
+        title={post.title}
+        sizes={portrait ? "360px" : "(min-width: 1024px) 860px, 100vw"}
+        priority
+        className={portrait ? "mx-auto max-w-[360px]" : ""}
+      />
+    );
   }
   return (
     <div className="relative aspect-video overflow-hidden rounded-[6px] bg-slate-900">

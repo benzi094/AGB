@@ -52,6 +52,26 @@ export const VIDEOS = {
     orientation: "landscape",
     duration: 57,
   },
+  nongoBeyondTheFrame: {
+    id: "nongo-beyond-the-frame",
+    src: media("AGB_Beyond_the_Frame_NONGO_9x16_web.mp4"),
+    poster: {
+      src: media("AGB_Beyond_the_Frame_NONGO_9x16-poster.webp"),
+      alt: "Ouvriers d'AGB en tenue de sécurité sur la dalle en hourdis du chantier Nongo",
+    },
+    orientation: "portrait",
+    duration: 42,
+  },
+  ambitionEnAction: {
+    id: "ambition-en-action",
+    src: media("AGB_ambition_en_action_16x9.mp4"),
+    poster: {
+      src: media("AGB_ambition_en_action_16x9-poster.webp"),
+      alt: "African Global Business mobilise ses compétences au service de vos projets",
+    },
+    orientation: "landscape",
+    duration: 41,
+  },
 } satisfies Record<string, SiteVideo>;
 
 /** Durée au format « m:ss ». */
