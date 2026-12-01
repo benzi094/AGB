@@ -285,11 +285,6 @@ function DirectorMessage() {
           sizes="(min-width: 1024px) 42vw, 100vw"
           className="object-cover object-[50%_20%]"
         />
-        {/* Bandes rouge et or en coin */}
-        <div aria-hidden="true" className="pointer-events-none absolute -left-10 -top-10 h-40 w-40 overflow-hidden">
-          <span className="absolute left-6 top-[-20%] h-[160%] w-5 -rotate-45 bg-primary" />
-          <span className="absolute left-14 top-[-20%] h-[160%] w-5 -rotate-45 bg-accent" />
-        </div>
       </div>
 
       <figure className="relative flex flex-col justify-center p-6 sm:p-8 lg:col-span-7 lg:py-8 lg:pl-6 lg:pr-10">

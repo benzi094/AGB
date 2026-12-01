@@ -121,12 +121,6 @@ function ProcessPhoto() {
       />
       <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-dark-section via-dark-section/20 to-transparent" />
 
-      {/* Bandes rouge et or en coin */}
-      <div aria-hidden="true" className="pointer-events-none absolute -left-10 -top-10 h-36 w-36 overflow-hidden">
-        <span className="absolute left-6 top-[-20%] h-[160%] w-4 -rotate-45 bg-primary" />
-        <span className="absolute left-12 top-[-20%] h-[160%] w-4 -rotate-45 bg-accent" />
-      </div>
-
       <figcaption className="absolute inset-x-4 bottom-4 rounded-xl border border-white/10 bg-dark-section/85 p-4 text-white backdrop-blur-sm sm:inset-x-5 sm:bottom-5">
         <span className="block font-inter text-[11px] font-bold uppercase tracking-widest text-accent">{PROCESS_PHOTO.label}</span>
         <span className="mt-0.5 block font-oswald text-lg font-bold uppercase tracking-wide">{PROCESS_PHOTO.caption}</span>
