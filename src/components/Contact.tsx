@@ -12,7 +12,7 @@ const HOURS = "Lundi – vendredi : 8h30 – 16h30";
 const PHONE_DISPLAY = "+224 614 58 56 56";
 const MAPS_URL = "https://maps.app.goo.gl/7o3p2nPGrarHjega7";
 const MAPS_EMBED_URL =
-  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3038.814093957212!2d-13.649724752701912!3d9.56992745804862!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xf1cd6909302bf57%3A0x6b5f51ab7a241b6b!2sH992%2BR9V%2C%20Unnamed%20Road%2C%20Conakry%2C%20Guin%C3%A9e!5e0!3m2!1sfr!2s!4v1790952663420!5m2!1sfr!2s";
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11987.309951471778!2d-13.667542530430921!3d9.569680772487128!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xf1cd7727381dfad%3A0x54e68238ae825220!2sAfrican%20Global%20Business%20(AGB)!5e1!3m2!1sfr!2s!4v1797174605889!5m2!1sfr!2s";
 
 const STAGGER_S = 0.08;
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
